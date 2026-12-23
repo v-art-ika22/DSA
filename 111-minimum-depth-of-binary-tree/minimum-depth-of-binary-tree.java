@@ -14,14 +14,8 @@
  * }
  */
 class Solution {
-    public int minDepth(TreeNode root) {
-       int min=1;
-
-        return depth(root);
-        
-        
-    }
-    public int depth(TreeNode root){
+    
+    public int minDepth(TreeNode root){
         if(root==null){
             return  0;
         }
@@ -29,13 +23,13 @@ class Solution {
             return 1;
         }
         if(root.left==null){
-            return 1+depth(root.right);
+            return 1+minDepth(root.right);
         }
         if(root.right==null){
-            return 1+depth(root.left);
+            return 1+minDepth(root.left);
         }
         
-         return 1+ Math.min(depth(root.left),depth(root.right));
+         return 1+ Math.min(minDepth(root.left),minDepth(root.right));
         
         
 
